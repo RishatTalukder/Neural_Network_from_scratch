@@ -44,16 +44,30 @@ class Perceptron:
         self.bias = np.random.randn()
 ```
 
+Weight for every input is initialized randomly, and bias is also initialized randomly. 
+
+Now, for activation function, we can use the very simple `ReLU` function, which is defined as:
+
+$$f(x) = \begin{cases} 
+      x & x \geq 0 \\
+      0 & x < 0 
+   \end{cases}$$
+
+Or we can just say `max(0, x)`.
 
 
-
+We can add a method to our `Perceptron` class to implement this activation function and a method to make predictions based on the inputs:
 
 ```python
+class Perceptron:
+    def __init__(self, input_size):
+        ...
+
     def activation_function(self, x):
-        return 1 if x >= 0 else 0
+        return np.maximum(0, x)
     
-    def predict(self, inputs):
-        return self.activation_function(np.dot(self.weights, inputs) + self.bias)
+```
+
 
 # Example usage
 perceptron = Perceptron(3)
